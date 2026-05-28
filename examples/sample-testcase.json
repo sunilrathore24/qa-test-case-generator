@@ -1,0 +1,33 @@
+{
+  "name": "Login fails with invalid email format",
+  "preconditions": "User is on /login page. A valid account exists with email user@example.com.",
+  "test_steps": [
+    {
+      "step": "Enter 'not-an-email' in the email input field",
+      "expected_result": "The field accepts the input without immediate validation"
+    },
+    {
+      "step": "Enter 'ValidPass123!' in the password input field",
+      "expected_result": "The password field shows masked characters"
+    },
+    {
+      "step": "Click the 'Sign In' button",
+      "expected_result": "Error message 'Invalid email format' appears below the email input field in red text"
+    },
+    {
+      "step": "Verify the page URL has not changed",
+      "expected_result": "Browser URL remains /login"
+    },
+    {
+      "step": "Open browser developer tools and check cookies",
+      "expected_result": "No session cookie has been set"
+    }
+  ],
+  "expected_result": "User remains on /login page. No session is created. Error message clearly indicates the email format is invalid.",
+  "priority": "high",
+  "tags": ["DRY-1", "auth", "negative"],
+  "custom_fields": {
+    "category": "Negative",
+    "jira_id": "DRY-1"
+  }
+}

@@ -1,0 +1,25 @@
+jira:
+  base_url: https://yourcompany.atlassian.net
+  email: you@company.com
+  api_token: <atlassian-api-token>
+
+  # EDD/TDD live as Confluence remote links on the parent epic.
+  epic_doc_sources:
+    - remote_links
+  remote_link_filter: "confluence"
+
+confluence:
+  # Same email + API token as JIRA (Atlassian Cloud unifies auth).
+  base_url: https://yourcompany.atlassian.net/wiki
+
+browserstack:
+  base_url: https://api.browserstack.com/test-management/v2
+  username: <bstack-username>
+  api_key: <bstack-api-key>
+  project_name: "My QA Project"     # resolved to project_id at runtime
+  default_folder: null              # if null, skill creates/reuses a folder named after the JIRA ID
+
+output:
+  directory: test-cases
+  markdown_filename: "{jira_id}-test-cases.md"
+  csv_filename: "{jira_id}-test-cases.csv"
